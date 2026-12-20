@@ -251,12 +251,6 @@ npm run format
 
 ---
 
-## 📄 Licencia
-
-**No se encontró un archivo `LICENSE` en el repositorio.**
-
-Por transparencia, este README no asigna una licencia ni declara el proyecto como open source. Antes de añadir una licencia, elige y confirma cuál quieres usar (por ejemplo MIT, Apache-2.0, GPL-3.0 o una licencia propietaria).
-
 ---
 
 ## 🎨 Experiencia y dirección artística
