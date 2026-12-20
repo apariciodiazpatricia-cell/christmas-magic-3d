@@ -3,6 +3,7 @@ import { useShake } from '../../../hooks/useShake'
 import { sceneBus } from '../../snow-globe/state/sceneBus'
 import { pickMessage } from '../../messages/utils/pickMessage'
 import { isMusicPlaying, pauseMusic, playMusic } from '../../audio/christmasMusic'
+import Icon from './Icon'
 
 const STATUS_LABELS = {
   idle: '',
@@ -11,7 +12,13 @@ const STATUS_LABELS = {
   denied: 'Permiso de movimiento denegado',
 }
 
-export default function Controls({ onBackToStart }) {
+export default function Controls({
+  onBackToStart,
+  snowEnabled,
+  onToggleSnow,
+  autoRotate,
+  onToggleRotate,
+}) {
   const { motionState, triggerShake, requestMotionPermission } = useShake()
   const [hint, setHint] = useState('')
   const [lightsOn, setLightsOn] = useState(sceneBus.lightsOn)
@@ -57,29 +64,52 @@ export default function Controls({ onBackToStart }) {
     <div className="controls">
       <div className="controls__row">
         <button type="button" className="controls__button" onClick={handleShake}>
-          Agitar la bola
+          <Icon name="shake" />
+          <span>Agitar</span>
         </button>
         <button
           type="button"
-          className="controls__button controls__button--secondary"
+          className={`controls__button controls__button--secondary${snowEnabled ? ' controls__button--active' : ''}`}
+          onClick={onToggleSnow}
+          aria-pressed={snowEnabled}
+        >
+          <Icon name="snow" />
+          <span>{snowEnabled ? 'Quitar nieve' : 'Poner nieve'}</span>
+        </button>
+        <button
+          type="button"
+          className={`controls__button controls__button--secondary${autoRotate ? ' controls__button--active' : ''}`}
+          onClick={onToggleRotate}
+          aria-pressed={autoRotate}
+        >
+          <Icon name="rotate" />
+          <span>{autoRotate ? 'Parar giro' : 'Girar'}</span>
+        </button>
+        <button
+          type="button"
+          className={`controls__button controls__button--secondary${lightsOn ? ' controls__button--active' : ''}`}
           onClick={handleLights}
           aria-pressed={lightsOn}
         >
-          {lightsOn ? 'Apagar luces' : 'Encender luces'}
+          <Icon name="glow" />
+          <span>{lightsOn ? 'Apagar luces' : 'Encender luces'}</span>
         </button>
         <button
           type="button"
-          className="controls__button controls__button--secondary"
+          className={`controls__button controls__button--secondary${musicOn ? ' controls__button--active' : ''}`}
           onClick={handleMusic}
           aria-pressed={musicOn}
         >
-          {musicOn ? 'Pausar música' : 'Reproducir música'}
+          <Icon name="music" />
+          <span>{musicOn ? 'Pausar música' : 'Música'}</span>
         </button>
         <button type="button" className="controls__button controls__button--secondary" onClick={handleMessage}>
-          Leer mensaje
+          <Icon name="message" />
+          <span>Mensaje</span>
         </button>
         <button type="button" className="controls__button controls__button--secondary" onClick={onBackToStart}>
-          Volver al inicio
+          <Icon name="home" />
+          <span>Inicio</span>
         </button>
       </div>
       {message ? (

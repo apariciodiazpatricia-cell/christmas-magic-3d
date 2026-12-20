@@ -10,11 +10,18 @@ import ShootingStar from './ShootingStar'
 import Snowfall from './Snowfall'
 import ChristmasScene from '../../christmas-scene/components/ChristmasScene'
 
-export default function SnowGlobe({ reducedMotion = false, transmissionSamples = 6 }) {
+export default function SnowGlobe({
+  reducedMotion = false,
+  transmissionSamples = 6,
+  snowCount = 700,
+  snowEnabled = true,
+  entered = true,
+}) {
   const groupRef = useRef(null)
   const timelineRef = useRef({ running: false, elapsed: 0, started: false })
 
   useEffect(() => {
+    if (!entered) return
     const timeline = timelineRef.current
     if (timeline.started) return
     timeline.started = true
@@ -25,7 +32,7 @@ export default function SnowGlobe({ reducedMotion = false, transmissionSamples =
     }
 
     timeline.running = true
-  }, [reducedMotion])
+  }, [entered, reducedMotion])
 
   useFrame((state, delta) => {
     const timeline = timelineRef.current
@@ -69,7 +76,7 @@ export default function SnowGlobe({ reducedMotion = false, transmissionSamples =
         <InteriorGround />
         <GlobeBase />
         <ChristmasScene groundY={GLOBE.groundY} />
-        <Snowfall count={700} reducedMotion={reducedMotion} />
+        {snowEnabled ? <Snowfall count={snowCount} reducedMotion={reducedMotion} /> : null}
         <GlassSphere radius={GLOBE.radius} samples={transmissionSamples} />
       </group>
       <ShootingStar radius={GLOBE.radius + 0.22} reducedMotion={reducedMotion} />

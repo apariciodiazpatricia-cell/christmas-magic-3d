@@ -2,7 +2,7 @@ import { Suspense, useEffect } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
-import { CAMERA, CONTENT, FOG, GLOBE, QUALITY } from './sceneConfig'
+import { CAMERA, CONTENT, FOG, QUALITY } from './sceneConfig'
 import { sceneBus } from '../state/sceneBus'
 import SkyDome from './SkyDome'
 import FloorStage from './FloorStage'
@@ -13,7 +13,7 @@ import PostEffects from './PostEffects'
 
 const HALF_FOV_RAD = (CAMERA.fov * Math.PI) / 360
 
-function GlobeCamera() {
+function GlobeCamera({ autoRotate }) {
   const camera = useThree((state) => state.camera)
   const width = useThree((state) => state.size.width)
   const height = useThree((state) => state.size.height)
@@ -46,6 +46,8 @@ function GlobeCamera() {
       minPolarAngle={Math.PI * 0.28}
       maxPolarAngle={Math.PI * 0.72}
       target={[0, CAMERA.targetY, 0]}
+      autoRotate={autoRotate}
+      autoRotateSpeed={0.35}
     />
   )
 }
@@ -73,7 +75,7 @@ function ContextGuard() {
   return null
 }
 
-export default function ExperienceCanvas({ tier, reducedMotion }) {
+export default function ExperienceCanvas({ tier, reducedMotion, snowEnabled = true, autoRotate = false, entered = true }) {
   const preset = QUALITY[tier] || QUALITY.medium
   const dprMax = reducedMotion ? Math.min(preset.dprMax, 1.5) : preset.dprMax
 
@@ -88,7 +90,7 @@ export default function ExperienceCanvas({ tier, reducedMotion }) {
         scene.fog = new THREE.FogExp2(FOG.color, FOG.density)
       }}
     >
-      <GlobeCamera />
+      <GlobeCamera autoRotate={autoRotate && !reducedMotion} />
       <EntranceTracker />
       <ContextGuard />
       <Suspense fallback={null}>
@@ -96,7 +98,7 @@ export default function ExperienceCanvas({ tier, reducedMotion }) {
         <FloorStage preset={preset} />
         <EnvironmentRig preset={preset} />
         <LightingRig preset={preset} />
-        <SnowGlobe reducedMotion={reducedMotion} snowCount={preset.snowCount} />
+        <SnowGlobe reducedMotion={reducedMotion} snowCount={preset.snowCount} snowEnabled={snowEnabled} entered={entered} />
         <PostEffects preset={preset} />
       </Suspense>
     </Canvas>
