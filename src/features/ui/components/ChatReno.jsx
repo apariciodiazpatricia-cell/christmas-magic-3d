@@ -1,16 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const QUICK_QUESTIONS = [
-  '¿Cómo agito la bola?',
-  '¿Cómo enciendo las luces?',
-  '¿Cómo pongo la música?',
-  '¿Qué hace esta app?',
+  'Â¿CÃ³mo agito la bola?',
+  'Â¿CÃ³mo enciendo las luces?',
+  'Â¿CÃ³mo pongo la mÃºsica?',
+  'Â¿QuÃ© hace esta app?',
 ]
 
 const INITIAL_MESSAGES = [
   {
     role: 'model',
-    text: 'Hola, soy Rodolfo 🦌. Estoy aquí para ayudarte. ¿Qué quieres saber sobre esta felicitación?',
+    text: 'Hola, soy Rodolfo ðŸ¦Œ. Estoy aquÃ­ para ayudarte. Â¿QuÃ© quieres saber sobre esta felicitaciÃ³n?',
   },
 ]
 
@@ -19,6 +19,12 @@ export default function ChatReno() {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [messages, setMessages] = useState(INITIAL_MESSAGES)
+  const messagesRef = useRef(null)
+
+  useEffect(() => {
+    const node = messagesRef.current
+    if (node) node.scrollTop = node.scrollHeight
+  }, [messages, loading, open])
 
   const sendMessage = async (text) => {
     const message = text.trim()
@@ -55,7 +61,7 @@ export default function ChatReno() {
         ...current,
         {
           role: 'model',
-          text: detail && detail !== 'Error' ? `No pude responder: ${detail}` : 'Ahora mismo no puedo responder. Revisa que la clave GEMINI_API_KEY esté configurada en Vercel y vuelve a intentarlo.',
+          text: detail && detail !== 'Error' ? `No pude responder: ${detail}` : 'Ahora mismo no puedo responder. Revisa que la clave GEMINI_API_KEY estÃ© configurada en Vercel y vuelve a intentarlo.',
         },
       ])
     } finally {
@@ -78,7 +84,7 @@ export default function ChatReno() {
         aria-expanded={open}
         aria-label={open ? 'Cerrar chat de Rodolfo' : 'Abrir chat de Rodolfo'}
       >
-        <span className="chat-reno__toggle-icon">🦌</span>
+        <span className="chat-reno__toggle-icon">ðŸ¦Œ</span>
         <span className="chat-reno__toggle-text">Ayuda</span>
       </button>
 
@@ -87,20 +93,20 @@ export default function ChatReno() {
           <div className="chat-reno__header">
             <div>
               <p className="chat-reno__title">Rodolfo</p>
-              <p className="chat-reno__subtitle">Tu reno guía</p>
+              <p className="chat-reno__subtitle">Tu reno guÃ­a</p>
             </div>
             <button type="button" className="chat-reno__close" onClick={() => setOpen(false)} aria-label="Cerrar chat">
-              ×
+              Ã—
             </button>
           </div>
 
-          <div className="chat-reno__messages" aria-live="polite">
+          <div className="chat-reno__messages" aria-live="polite" ref={messagesRef}>
             {messages.map((item, index) => (
               <p key={index} className={`chat-reno__message chat-reno__message--${item.role}`}>
                 {item.text}
               </p>
             ))}
-            {loading ? <p className="chat-reno__message chat-reno__message--model">Rodolfo está pensando...</p> : null}
+            {loading ? <p className="chat-reno__message chat-reno__message--model">Rodolfo estÃ¡ pensando...</p> : null}
           </div>
 
           <div className="chat-reno__quick">
@@ -120,7 +126,7 @@ export default function ChatReno() {
                 type="text"
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
-                placeholder="Pregúntale a Rodolfo..."
+                placeholder="PregÃºntale a Rodolfo..."
                 maxLength={300}
               />
               <button type="submit" className="chat-reno__send" disabled={loading}>
