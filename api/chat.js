@@ -45,7 +45,7 @@ export default async function handler(req, res) {
 
   const apiKey = globalThis.process.env.GEMINI_API_KEY
   if (!apiKey) {
-    res.status(500).json({ error: 'Falta configurar GEMINI_API_KEY.' })
+    res.status(500).json({ error: 'Falta configurar GEMINI_API_KEY en Vercel.' })
     return
   }
 
@@ -79,7 +79,9 @@ export default async function handler(req, res) {
 
     const text = response.text || 'No pude responder ahora mismo, pero puedo ayudarte con la bola de nieve.'
     res.status(200).json({ reply: text })
-  } catch {
-    res.status(500).json({ error: 'No pude conectar con el reno ahora mismo. Intenta de nuevo.' })
+  } catch (error) {
+    const raw = String(error?.message || error || '')
+    const safe = raw.replaceAll(apiKey, '[REDACTED]').slice(0, 180)
+    res.status(500).json({ error: safe || 'No pude conectar con el reno ahora mismo. Intenta de nuevo.' })
   }
 }

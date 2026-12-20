@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 
 const QUICK_QUESTIONS = [
   '¿Cómo agito la bola?',
@@ -49,12 +49,13 @@ export default function ChatReno() {
       }
 
       setMessages((current) => [...current, { role: 'model', text: data.reply }])
-    } catch {
+    } catch (error) {
+      const detail = String(error?.message || '').trim()
       setMessages((current) => [
         ...current,
         {
           role: 'model',
-          text: 'Ahora mismo no puedo responder. Revisa que la clave GEMINI_API_KEY esté configurada y vuelve a intentarlo.',
+          text: detail && detail !== 'Error' ? `No pude responder: ${detail}` : 'Ahora mismo no puedo responder. Revisa que la clave GEMINI_API_KEY esté configurada en Vercel y vuelve a intentarlo.',
         },
       ])
     } finally {
