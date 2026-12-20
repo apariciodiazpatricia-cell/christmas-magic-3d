@@ -10,6 +10,7 @@ import EnvironmentRig from './EnvironmentRig'
 import LightingRig from './LightingRig'
 import SnowGlobe from '../components/SnowGlobe'
 import PostEffects from './PostEffects'
+import Snowfall from '../components/Snowfall'
 
 const HALF_FOV_RAD = (CAMERA.fov * Math.PI) / 360
 
@@ -99,6 +100,7 @@ export default function ExperienceCanvas({ tier, reducedMotion, snowEnabled = tr
         <EnvironmentRig preset={preset} />
         <LightingRig preset={preset} />
         <SnowGlobe reducedMotion={reducedMotion} snowCount={preset.snowCount} snowEnabled={snowEnabled} entered={entered} />
+        {snowEnabled ? <Snowfall variant="outer" count={350} reducedMotion={reducedMotion} /> : null}
         <PostEffects preset={preset} />
       </Suspense>
     </Canvas>

@@ -76,7 +76,7 @@ export default function SnowGlobe({
         <InteriorGround />
         <GlobeBase />
         <ChristmasScene groundY={GLOBE.groundY} />
-        {snowEnabled ? <Snowfall count={snowCount} reducedMotion={reducedMotion} /> : null}
+        {snowEnabled ? <Snowfall variant="inner" count={snowCount} reducedMotion={reducedMotion} /> : null}
         <GlassSphere radius={GLOBE.radius} samples={transmissionSamples} />
       </group>
       <ShootingStar radius={GLOBE.radius + 0.22} reducedMotion={reducedMotion} />
