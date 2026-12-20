@@ -1,59 +1,103 @@
-import { Suspense, useCallback } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { ContactShadows } from '@react-three/drei'
+import { Suspense, useEffect } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
-import SnowGlobe from '../components/SnowGlobe'
+import { CAMERA, CONTENT, FOG, GLOBE, QUALITY } from './sceneConfig'
+import { sceneBus } from '../state/sceneBus'
 import SkyDome from './SkyDome'
-import LightingRig from './LightingRig'
-import EnvironmentRig from './EnvironmentRig'
 import FloorStage from './FloorStage'
+import EnvironmentRig from './EnvironmentRig'
+import LightingRig from './LightingRig'
+import SnowGlobe from '../components/SnowGlobe'
 import PostEffects from './PostEffects'
-import GlobeCamera from './GlobeCamera'
-import { CAMERA, FLOOR, FOG, QUALITY } from './sceneConfig'
 
-export default function ExperienceCanvas({ tier = 'high', reducedMotion = false }) {
-  const preset = QUALITY[tier]
+const HALF_FOV_RAD = (CAMERA.fov * Math.PI) / 360
 
-  const handleCreated = useCallback(({ gl, scene }) => {
-    gl.toneMapping = THREE.ACESFilmicToneMapping
-    gl.toneMappingExposure = 1.0
-    scene.fog = new THREE.FogExp2(FOG.color, FOG.density)
-  }, [])
+function GlobeCamera() {
+  const camera = useThree((state) => state.camera)
+  const width = useThree((state) => state.size.width)
+  const height = useThree((state) => state.size.height)
+
+  useEffect(() => {
+    const aspect = width / height
+    const tanHalfFov = Math.tan(HALF_FOV_RAD)
+    const halfUp = (CONTENT.maxY - CAMERA.targetY) * CAMERA.margin
+    const halfDown = (CAMERA.targetY - CONTENT.minY) * CAMERA.margin
+    const halfHeight = Math.max(halfUp, halfDown)
+    const halfWidth = (CONTENT.width / 2) * CAMERA.margin
+    const distanceByHeight = halfHeight / tanHalfFov
+    const distanceByWidth = halfWidth / (tanHalfFov * aspect)
+    const distance = Math.max(distanceByHeight, distanceByWidth)
+
+    camera.position.set(0, CAMERA.targetY + CAMERA.lift, distance)
+    camera.lookAt(0, CAMERA.targetY, 0)
+    camera.updateProjectionMatrix()
+  }, [camera, width, height])
+
+  return (
+    <OrbitControls
+      makeDefault
+      enablePan={false}
+      enableDamping
+      dampingFactor={0.06}
+      rotateSpeed={0.55}
+      minDistance={3.2}
+      maxDistance={8.5}
+      minPolarAngle={Math.PI * 0.28}
+      maxPolarAngle={Math.PI * 0.72}
+      target={[0, CAMERA.targetY, 0]}
+    />
+  )
+}
+
+function EntranceTracker() {
+  const clock = useThree((state) => state.clock)
+
+  useEffect(() => {
+    sceneBus.entranceStart = clock.elapsedTime
+  }, [clock])
+
+  return null
+}
+
+function ContextGuard() {
+  const gl = useThree((state) => state.gl)
+
+  useEffect(() => {
+    const canvas = gl.domElement
+    const handleLost = (event) => event.preventDefault()
+    canvas.addEventListener('webglcontextlost', handleLost, false)
+    return () => canvas.removeEventListener('webglcontextlost', handleLost, false)
+  }, [gl])
+
+  return null
+}
+
+export default function ExperienceCanvas({ tier, reducedMotion }) {
+  const preset = QUALITY[tier] || QUALITY.medium
+  const dprMax = reducedMotion ? Math.min(preset.dprMax, 1.5) : preset.dprMax
 
   return (
     <Canvas
-      dpr={preset.dpr}
-      shadows={{ enabled: preset.shadows, type: THREE.PCFShadowMap }}
-      gl={{
-        antialias: preset.antialias,
-        powerPreference: 'high-performance',
-        alpha: false,
-        stencil: false,
+      className="experience-canvas"
+      dpr={[1, dprMax]}
+      shadows={preset.shadows}
+      gl={{ antialias: preset.antialias, alpha: false, powerPreference: 'high-performance' }}
+      camera={{ fov: CAMERA.fov, near: 0.1, far: 80, position: [0, 0.1, 6.5] }}
+      onCreated={({ scene }) => {
+        scene.fog = new THREE.FogExp2(FOG.color, FOG.density)
       }}
-      camera={{ fov: CAMERA.fov, near: 0.1, far: 90 }}
-      onCreated={handleCreated}
     >
+      <GlobeCamera />
+      <EntranceTracker />
+      <ContextGuard />
       <Suspense fallback={null}>
-        <SkyDome reducedMotion={reducedMotion} />
-        <LightingRig shadows={preset.shadows} />
-        <EnvironmentRig resolution={preset.environmentResolution} />
-        <FloorStage reflector={preset.reflector} shadows={preset.shadows} />
-        <GlobeCamera />
-        <SnowGlobe reducedMotion={reducedMotion} transmissionSamples={preset.transmissionSamples} />
-
-        {!preset.shadows ? (
-          <ContactShadows
-            position={[0, FLOOR.y + 0.01, 0]}
-            scale={FLOOR.contact.scale}
-            blur={FLOOR.contact.blur}
-            opacity={FLOOR.contact.opacity}
-            far={FLOOR.contact.far}
-            resolution={FLOOR.contact.resolution}
-            color={FLOOR.contact.color}
-          />
-        ) : null}
-
-        <PostEffects enabled={preset.post} multisampling={preset.multisampling} />
+        <SkyDome />
+        <FloorStage preset={preset} />
+        <EnvironmentRig preset={preset} />
+        <LightingRig preset={preset} />
+        <SnowGlobe reducedMotion={reducedMotion} snowCount={preset.snowCount} />
+        <PostEffects preset={preset} />
       </Suspense>
     </Canvas>
   )

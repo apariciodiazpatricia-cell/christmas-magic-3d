@@ -13,6 +13,10 @@ export default function App() {
   return (
     <main className="app-shell">
       <ExperienceCanvas tier={tier} reducedMotion={reducedMotion} />
+      <div className="season-greeting" aria-label="Felicitación">
+        <p className="season-greeting__title">Feliz Navidad</p>
+        <p className="season-greeting__subtitle">y un próspero Año Nuevo 2027</p>
+      </div>
       <Controls onBackToStart={() => setShowIntro(true)} />
       <ChatReno />
       {showIntro ? <IntroOverlay onEnter={() => setShowIntro(false)} /> : null}

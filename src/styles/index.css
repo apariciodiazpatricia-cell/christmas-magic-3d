@@ -446,3 +446,43 @@ body {
     width: min(340px, calc(100vw - 20px));
   }
 }
+.season-greeting {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 90px;
+}
+
+.season-greeting__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 0.95;
+  color: #f7fbff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 217, 138, 0.18);
+  letter-spacing: 0.02em;
+}
+
+.season-greeting__subtitle {
+  margin: 8px 0 0;
+  font-size: clamp(0.78rem, 1.8vw, 1rem);
+  color: #ffd98a;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 700px) {
+  .season-greeting {
+    top: max(14px, env(safe-area-inset-top));
+    padding: 0 74px;
+  }
+
+  .season-greeting__subtitle {
+    letter-spacing: 0.12em;
+  }
+}
