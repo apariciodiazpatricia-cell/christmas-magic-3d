@@ -12,32 +12,51 @@ La aplicación funciona así:
 
 Responde en español, breve, claro y con tono humano y navideño. Si te preguntan algo fuera de la app, responde con amabilidad y redirige suavemente a cómo usar la felicitación.`
 
-export default async function handler(request) {
-  if (request.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { 'Content-Type': 'application/json' },
+function readBody(req) {
+  if (req.body && typeof req.body === 'object') return req.body
+  if (typeof req.body === 'string') {
+    try {
+      return JSON.parse(req.body)
+    } catch {
+      return {}
+    }
+  }
+  return new Promise((resolve) => {
+    let data = ''
+    req.on('data', (chunk) => {
+      data += chunk
     })
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(data || '{}'))
+      } catch {
+        resolve({})
+      }
+    })
+    req.on('error', () => resolve({}))
+  })
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed' })
+    return
   }
 
   const apiKey = globalThis.process.env.GEMINI_API_KEY
   if (!apiKey) {
-    return new Response(JSON.stringify({ error: 'Falta configurar GEMINI_API_KEY.' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    })
+    res.status(500).json({ error: 'Falta configurar GEMINI_API_KEY.' })
+    return
   }
 
   try {
-    const body = await request.json()
+    const body = await readBody(req)
     const message = typeof body.message === 'string' ? body.message.trim() : ''
     const history = Array.isArray(body.history) ? body.history : []
 
     if (!message) {
-      return new Response(JSON.stringify({ error: 'Mensaje vacío.' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      })
+      res.status(400).json({ error: 'Mensaje vacío.' })
+      return
     }
 
     const ai = new GoogleGenAI({ apiKey })
@@ -59,16 +78,8 @@ export default async function handler(request) {
     })
 
     const text = response.text || 'No pude responder ahora mismo, pero puedo ayudarte con la bola de nieve.'
-
-    return new Response(JSON.stringify({ reply: text }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    })
+    res.status(200).json({ reply: text })
   } catch {
-    return new Response(JSON.stringify({ error: 'No pude conectar con el reno ahora mismo. Intenta de nuevo.' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    })
+    res.status(500).json({ error: 'No pude conectar con el reno ahora mismo. Intenta de nuevo.' })
   }
 }
-

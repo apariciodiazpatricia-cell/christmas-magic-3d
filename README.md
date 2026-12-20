@@ -6,7 +6,7 @@
 
 # Christmas Magic
 
-**Una bola de nieve navideña interactiva en 3D, creada para regalar calma, luz y un momento de magia.**
+**Una bola de nieve navideÃ±a interactiva en 3D, creada para regalar calma, luz y un momento de magia.**
 
 <br />
 
@@ -21,177 +21,177 @@
 
 <br />
 
-*Cuando la tecnología se encuentra con la Navidad, una pequeña bola de cristal puede convertirse en un recuerdo.*
+*Cuando la tecnologÃ­a se encuentra con la Navidad, una pequeÃ±a bola de cristal puede convertirse en un recuerdo.*
 
 </div>
 
 ---
 
-## ✨ Presentación
+## âœ¨ PresentaciÃ³n
 
-**Christmas Magic** es una felicitación navideña interactiva en 3D construida con React, Three.js y React Three Fiber. La experiencia invita a entrar en una escena invernal dentro de una bola de cristal: un árbol de Navidad iluminado, regalos, un trineo con Papá Noel, nieve en movimiento y una estrella fugaz orbitando alrededor del globo.
+**Christmas Magic** es una felicitaciÃ³n navideÃ±a interactiva en 3D construida con React, Three.js y React Three Fiber. La experiencia invita a entrar en una escena invernal dentro de una bola de cristal: un Ã¡rbol de Navidad iluminado, regalos, un trineo con PapÃ¡ Noel, nieve en movimiento y una estrella fugaz orbitando alrededor del globo.
 
-Más allá del efecto visual, el proyecto busca transmitir una sensación cercana y humana: una pantalla de bienvenida con un mensaje cálido, música navideña sintetizada, mensajes aleatorios de felicitación y un pequeño guía llamado **Rodolfo**, un reno chatbot que explica cómo usar la aplicación.
+MÃ¡s allÃ¡ del efecto visual, el proyecto busca transmitir una sensaciÃ³n cercana y humana: una pantalla de bienvenida con un mensaje cÃ¡lido, mÃºsica navideÃ±a sintetizada, mensajes aleatorios de felicitaciÃ³n y un pequeÃ±o guÃ­a llamado **Rodolfo**, un reno chatbot que explica cÃ³mo usar la aplicaciÃ³n.
 
-> Una experiencia web navideña donde el detalle visual, la interacción y la calidez del mensaje van de la mano.
+> Una experiencia web navideÃ±a donde el detalle visual, la interacciÃ³n y la calidez del mensaje van de la mano.
 
 ---
 
-## 📸 Capturas reales
+## ðŸ“¸ Capturas reales
 
-Capturas tomadas desde la aplicación ejecutándose en local (`npm run dev`).
+Capturas tomadas desde la aplicaciÃ³n ejecutÃ¡ndose en local (`npm run dev`).
 
 <div align="center">
 
 ### Pantalla de bienvenida
-<img src="assets/readme/screenshots/intro-overlay.png" alt="Pantalla de bienvenida con felicitación navideña" width="100%" />
-<sub>Mensaje principal, crédito de autoría y aviso de sonido antes de entrar a la experiencia.</sub>
+<img src="assets/readme/screenshots/intro-overlay.png" alt="Pantalla de bienvenida con felicitaciÃ³n navideÃ±a" width="100%" />
+<sub>Mensaje principal, crÃ©dito de autorÃ­a y aviso de sonido antes de entrar a la experiencia.</sub>
 
 <br /><br />
 
 ### Escena principal
-<img src="assets/readme/screenshots/main-scene.png" alt="Bola de nieve 3D con árbol de Navidad, regalos y trineo" width="100%" />
-<sub>Bola de cristal 3D con escena navideña interior, nieve, iluminación cálida y estrella fugaz.</sub>
+<img src="assets/readme/screenshots/main-scene.png" alt="Bola de nieve 3D con Ã¡rbol de Navidad, regalos y trineo" width="100%" />
+<sub>Bola de cristal 3D con escena navideÃ±a interior, nieve, iluminaciÃ³n cÃ¡lida y estrella fugaz.</sub>
 
 <br /><br />
 
-### Mensaje navideño
-<img src="assets/readme/screenshots/message-view.png" alt="Mensaje navideño aleatorio mostrado en la interfaz" width="100%" />
-<sub>Mensaje navideño aleatorio mostrado en la interfaz, con controles de interacción.</sub>
+### Mensaje navideÃ±o
+<img src="assets/readme/screenshots/message-view.png" alt="Mensaje navideÃ±o aleatorio mostrado en la interfaz" width="100%" />
+<sub>Mensaje navideÃ±o aleatorio mostrado en la interfaz, con controles de interacciÃ³n.</sub>
 
 <br /><br />
 
 ### Luces apagadas
-<img src="assets/readme/screenshots/lights-off.png" alt="Escena con iluminación apagada" width="100%" />
+<img src="assets/readme/screenshots/lights-off.png" alt="Escena con iluminaciÃ³n apagada" width="100%" />
 <sub>Estado real de la escena al apagar las luces desde el control de la interfaz.</sub>
 
 <br /><br />
 
-### Rodolfo, el reno guía
+### Rodolfo, el reno guÃ­a
 <img src="assets/readme/screenshots/chat-rodolfo.png" alt="Chat de ayuda con Rodolfo" width="100%" />
-<sub>Chat de ayuda integrado para resolver dudas sobre el funcionamiento de la felicitación.</sub>
+<sub>Chat de ayuda integrado para resolver dudas sobre el funcionamiento de la felicitaciÃ³n.</sub>
 
 </div>
 
 ---
 
-## 🎄 Funcionalidades
+## ðŸŽ„ Funcionalidades
 
-| Función | Detalle |
+| FunciÃ³n | Detalle |
 |---|---|
-| **Bola de nieve 3D** | Escena renderizada en tiempo real con Three.js / R3F, cristal con transmisión, entorno procedural, niebla y postprocesado. |
-| **Escena navideña interior** | Árbol de Navidad con estrella, regalos y trineo de Papá Noel dentro de la bola. |
-| **Nieve interior** | Partículas de nieve dentro del globo que reaccionan al movimiento/agitación. |
-| **Agitar la bola** | Botón “Agitar la bola” y soporte de `DeviceMotionEvent` en móviles (permiso solo tras gesto del usuario, con alternativa por botón). |
+| **Bola de nieve 3D** | Escena renderizada en tiempo real con Three.js / R3F, cristal con transmisiÃ³n, entorno procedural, niebla y postprocesado. |
+| **Escena navideÃ±a interior** | Ãrbol de Navidad con estrella, regalos y trineo de PapÃ¡ Noel dentro de la bola. |
+| **Nieve interior** | PartÃ­culas de nieve dentro del globo que reaccionan al movimiento/agitaciÃ³n. |
+| **Agitar la bola** | BotÃ³n â€œAgitar la bolaâ€ y soporte de `DeviceMotionEvent` en mÃ³viles (permiso solo tras gesto del usuario, con alternativa por botÃ³n). |
 | **Estrella fugaz** | Estrella fugaz orbitando alrededor de la bola de cristal. |
-| **Luces encendidas/apagadas** | Control real que modifica la iluminación de la escena. |
-| **Música navideña** | Reproducción/pausa de melodía sintetizada con Web Audio API (sin autoplay y sin archivos de audio externos). |
-| **Mensajes navideños** | 55 mensajes en español, selección aleatoria sin repetición inmediata (ciclo completo antes de repetir). |
-| **Pantalla de bienvenida** | Mensaje cálido, crédito “Creada por Patricia Aparicio” y aviso para activar el sonido. |
-| **Volver al inicio** | Botón para regresar a la felicitación principal. |
-| **Chatbot “Rodolfo”** | Reno guía con preguntas rápidas y respuestas mediante Gemini (`/api/chat`). |
-| **Responsive** | Interfaz adaptada a escritorio y móvil. |
+| **Luces encendidas/apagadas** | Control real que modifica la iluminaciÃ³n de la escena. |
+| **MÃºsica navideÃ±a** | ReproducciÃ³n/pausa de melodÃ­a sintetizada con Web Audio API (sin autoplay y sin archivos de audio externos). |
+| **Mensajes navideÃ±os** | 55 mensajes en espaÃ±ol, selecciÃ³n aleatoria sin repeticiÃ³n inmediata (ciclo completo antes de repetir). |
+| **Pantalla de bienvenida** | Mensaje cÃ¡lido, crÃ©dito â€œCreada por Patricia Aparicioâ€ y aviso para activar el sonido. |
+| **Volver al inicio** | BotÃ³n para regresar a la felicitaciÃ³n principal. |
+| **Chatbot â€œRodolfoâ€** | Reno guÃ­a con preguntas rÃ¡pidas y respuestas mediante Gemini (`/api/chat`). |
+| **Responsive** | Interfaz adaptada a escritorio y mÃ³vil. |
 | **Rendimiento/accesibilidad** | Ajuste por nivel de dispositivo (`useDeviceTier`), respeto a `prefers-reduced-motion`, controles con etiquetas/estado ARIA. |
 
 ---
 
-## 🧰 Stack tecnológico y herramientas
+## ðŸ§° Stack tecnolÃ³gico y herramientas
 
 ### Frontend
-- **React 19.3.1** — estructura de la interfaz y composición de componentes.
-- **JavaScript (ESM)** — lenguaje principal del proyecto.
-- **Vite 8.4.4** — entorno de desarrollo y build.
-- **CSS** — estilos, layout responsive y diseño visual de la interfaz.
+- **React 19.3.1** â€” estructura de la interfaz y composiciÃ³n de componentes.
+- **JavaScript (ESM)** â€” lenguaje principal del proyecto.
+- **Vite 8.4.4** â€” entorno de desarrollo y build.
+- **CSS** â€” estilos, layout responsive y diseÃ±o visual de la interfaz.
 
 ### Experiencia 3D
-- **Three.js 0.187.0** — motor de renderizado 3D.
-- **@react-three/fiber 9.8.2** — integración de Three.js en React.
-- **@react-three/drei 10.7.9** — utilidades 3D (cámara, entorno, materiales/utilidades de escena).
-- **@react-three/postprocessing 3.2.2** — efectos visuales (Bloom, Vignette, Noise, Tone Mapping).
-- **Geometría/materiales procedurales** — escena construida por código (sin modelos GLTF externos).
+- **Three.js 0.187.0** â€” motor de renderizado 3D.
+- **@react-three/fiber 9.8.2** â€” integraciÃ³n de Three.js en React.
+- **@react-three/drei 10.7.9** â€” utilidades 3D (cÃ¡mara, entorno, materiales/utilidades de escena).
+- **@react-three/postprocessing 3.2.2** â€” efectos visuales (Bloom, Vignette, Noise, Tone Mapping).
+- **GeometrÃ­a/materiales procedurales** â€” escena construida por cÃ³digo (sin modelos GLTF externos).
 
 ### Animaciones e interactividad
-- **React hooks + estado local** — control de UI y estados de interacción.
-- **DeviceMotionEvent** — detección de agitación en dispositivos compatibles.
-- **`prefers-reduced-motion`** — reducción de animación cuando el usuario lo solicita.
-- **sceneBus / hooks propios** — coordinación de shake, luces y comportamiento de escena.
+- **React hooks + estado local** â€” control de UI y estados de interacciÃ³n.
+- **DeviceMotionEvent** â€” detecciÃ³n de agitaciÃ³n en dispositivos compatibles.
+- **`prefers-reduced-motion`** â€” reducciÃ³n de animaciÃ³n cuando el usuario lo solicita.
+- **sceneBus / hooks propios** â€” coordinaciÃ³n de shake, luces y comportamiento de escena.
 
 ### Audio
-- **Web Audio API** — síntesis y control de la melodía navideña (play/pausa) sin archivos externos.
+- **Web Audio API** â€” sÃ­ntesis y control de la melodÃ­a navideÃ±a (play/pausa) sin archivos externos.
 
 ### IA / chatbot
-- **@google/genai 3.12.0** — cliente para generar respuestas del reno Rodolfo.
-- **Endpoint serverless `api/chat.js`** — proxy de chat para Vercel (la clave se lee desde variable de entorno).
-- **Middleware local de Vite** — soporte de `/api/chat` en desarrollo local.
+- **@google/genai 3.12.0** â€” cliente para generar respuestas del reno Rodolfo.
+- **Endpoint serverless `api/chat.js`** â€” proxy de chat para Vercel (la clave se lee desde variable de entorno).
+- **Middleware local de Vite** â€” soporte de `/api/chat` en desarrollo local.
 
 ### Herramientas de desarrollo
-- **ESLint 9.39.5** — linting (`eslint.config.js`).
-- **Prettier 3.9.10** — formateo (`.prettierrc.json`).
-- **@vitejs/plugin-react 6.3.1** — integración React en Vite.
-- **npm** — gestión de dependencias y scripts.
+- **ESLint 9.39.5** â€” linting (`eslint.config.js`).
+- **Prettier 3.9.10** â€” formateo (`.prettierrc.json`).
+- **@vitejs/plugin-react 6.3.1** â€” integraciÃ³n React en Vite.
+- **npm** â€” gestiÃ³n de dependencias y scripts.
 
 ### Control de versiones
-- No se detectó repositorio Git inicializado en esta carpeta (`.git` no presente).
+- No se detectÃ³ repositorio Git inicializado en esta carpeta (`.git` no presente).
 
-### Publicación
-- Preparado para despliegue estático/frontend; incluye endpoint `api/chat.js` compatible con funciones serverless de Vercel.
-- No se incluye configuración de despliegue automática en el repositorio.
+### PublicaciÃ³n
+- Preparado para despliegue estÃ¡tico/frontend; incluye endpoint `api/chat.js` compatible con funciones serverless de Vercel.
+- No se incluye configuraciÃ³n de despliegue automÃ¡tica en el repositorio.
 
 ---
 
-## 🗂️ Estructura del proyecto
+## ðŸ—‚ï¸ Estructura del proyecto
 
 ```text
 christmas-nativity-magic/
-├── api/
-│   └── chat.js                         # Endpoint serverless para el chat (Gemini)
-├── assets/
-│   └── readme/
-│       ├── banner.svg                  # Banner animado del README
-│       ├── christmas-ending.svg        # Cierre navideño animado
-│       └── screenshots/                # Capturas reales de la app
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── App.jsx
-│   ├── main.jsx
-│   ├── styles/
-│   │   └── index.css
-│   ├── hooks/
-│   │   ├── useDeviceTier.js
-│   │   └── useShake.js
-│   ├── utils/
-│   │   └── math.js
-│   └── features/
-│       ├── audio/
-│       │   └── christmasMusic.js       # Música sintetizada (Web Audio API)
-│       ├── christmas-scene/
-│       │   └── components/             # Árbol, estrella, regalos, trineo
-│       ├── messages/
-│       │   ├── data/                   # 55 mensajes navideños
-│       │   └── utils/                  # Selección sin repetición inmediata
-│       ├── nativity/                   # Código legado del belén (no montado en la app)
-│       ├── snow-globe/
-│       │   ├── components/             # Globo, cristal, nieve, estrella fugaz
-│       │   ├── scene/                  # Cámara, luces, entorno, postprocesado
-│       │   └── state/                  # sceneBus
-│       └── ui/
-│           └── components/             # Intro, controles, chat Rodolfo
-├── .env.example
-├── eslint.config.js
-├── index.html
-├── package.json
-└── vite.config.js
+â”œâ”€â”€ api/
+â”‚   â””â”€â”€ chat.js                         # Endpoint serverless para el chat (Gemini)
+â”œâ”€â”€ assets/
+â”‚   â””â”€â”€ readme/
+â”‚       â”œâ”€â”€ banner.svg                  # Banner animado del README
+â”‚       â”œâ”€â”€ christmas-ending.svg        # Cierre navideÃ±o animado
+â”‚       â””â”€â”€ screenshots/                # Capturas reales de la app
+â”œâ”€â”€ public/
+â”‚   â””â”€â”€ favicon.svg
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ App.jsx
+â”‚   â”œâ”€â”€ main.jsx
+â”‚   â”œâ”€â”€ styles/
+â”‚   â”‚   â””â”€â”€ index.css
+â”‚   â”œâ”€â”€ hooks/
+â”‚   â”‚   â”œâ”€â”€ useDeviceTier.js
+â”‚   â”‚   â””â”€â”€ useShake.js
+â”‚   â”œâ”€â”€ utils/
+â”‚   â”‚   â””â”€â”€ math.js
+â”‚   â””â”€â”€ features/
+â”‚       â”œâ”€â”€ audio/
+â”‚       â”‚   â””â”€â”€ christmasMusic.js       # MÃºsica sintetizada (Web Audio API)
+â”‚       â”œâ”€â”€ christmas-scene/
+â”‚       â”‚   â””â”€â”€ components/             # Ãrbol, estrella, regalos, trineo
+â”‚       â”œâ”€â”€ messages/
+â”‚       â”‚   â”œâ”€â”€ data/                   # 55 mensajes navideÃ±os
+â”‚       â”‚   â””â”€â”€ utils/                  # SelecciÃ³n sin repeticiÃ³n inmediata
+â”‚       â”œâ”€â”€ nativity/                   # CÃ³digo legado del belÃ©n (no montado en la app)
+â”‚       â”œâ”€â”€ snow-globe/
+â”‚       â”‚   â”œâ”€â”€ components/             # Globo, cristal, nieve, estrella fugaz
+â”‚       â”‚   â”œâ”€â”€ scene/                  # CÃ¡mara, luces, entorno, postprocesado
+â”‚       â”‚   â””â”€â”€ state/                  # sceneBus
+â”‚       â””â”€â”€ ui/
+â”‚           â””â”€â”€ components/             # Intro, controles, chat Rodolfo
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ eslint.config.js
+â”œâ”€â”€ index.html
+â”œâ”€â”€ package.json
+â””â”€â”€ vite.config.js
 ```
 
-> Nota: la carpeta `src/features/nativity/` se conserva en el proyecto, pero la escena montada actualmente en la aplicación es la escena navideña (`ChristmasScene`).
+> Nota: la carpeta `src/features/nativity/` se conserva en el proyecto, pero la escena montada actualmente en la aplicaciÃ³n es la escena navideÃ±a (`ChristmasScene`).
 
 ---
 
-## 🚀 Instalación y ejecución
+## ðŸš€ InstalaciÃ³n y ejecuciÃ³n
 
 ### Requisitos previos
-- **Node.js** (recomendado: versión LTS reciente).
+- **Node.js** (recomendado: versiÃ³n LTS reciente).
 - **npm** (incluido con Node.js).
 
 ### 1. Clonar el repositorio
@@ -206,7 +206,7 @@ npm install
 ```
 
 ### 3. Configurar variables de entorno (para el chatbot)
-Crea un archivo `.env` en la raíz (puedes partir de `.env.example`):
+Crea un archivo `.env` en la raÃ­z (puedes partir de `.env.example`):
 
 ```env
 GEMINI_API_KEY=tu_clave_de_gemini
@@ -220,11 +220,11 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 npm run dev
 ```
 
-La app estará disponible en la URL que muestre Vite (por defecto `http://localhost:5173`).
+La app estarÃ¡ disponible en la URL que muestre Vite (por defecto `http://localhost:5173`).
 
-> En desarrollo local, `vite.config.js` incluye un middleware para `/api/chat`, por lo que el chatbot puede probarse con `npm run dev` si la `GEMINI_API_KEY` está configurada.
+> En desarrollo local, `vite.config.js` incluye un middleware para `/api/chat`, por lo que el chatbot puede probarse con `npm run dev` si la `GEMINI_API_KEY` estÃ¡ configurada.
 
-### 5. Build de producción
+### 5. Build de producciÃ³n
 ```bash
 npm run build
 ```
@@ -242,26 +242,26 @@ npm run format
 ```
 
 ### Scripts disponibles
-- `npm run dev` — servidor de desarrollo.
-- `npm run build` — build de producción.
-- `npm run preview` — previsualización del build.
-- `npm run lint` — lint con ESLint.
-- `npm run format` — formatea `src/**/*.{js,jsx,css}` con Prettier.
-- `npm run format:check` — comprueba formato sin escribir.
+- `npm run dev` â€” servidor de desarrollo.
+- `npm run build` â€” build de producciÃ³n.
+- `npm run preview` â€” previsualizaciÃ³n del build.
+- `npm run lint` â€” lint con ESLint.
+- `npm run format` â€” formatea `src/**/*.{js,jsx,css}` con Prettier.
+- `npm run format:check` â€” comprueba formato sin escribir.
 
 ---
 
 ---
 
-## 🎨 Experiencia y dirección artística
+## ðŸŽ¨ Experiencia y direcciÃ³n artÃ­stica
 
-Christmas Magic está planteado como una pequeña pieza de experiencia digital navideña. La dirección visual combina una atmósfera nocturna azul, reflejos de cristal, luz cálida dorada y nieve en suspensión para recrear la sensación de una bola de nieve premium.
+Christmas Magic estÃ¡ planteado como una pequeÃ±a pieza de experiencia digital navideÃ±a. La direcciÃ³n visual combina una atmÃ³sfera nocturna azul, reflejos de cristal, luz cÃ¡lida dorada y nieve en suspensiÃ³n para recrear la sensaciÃ³n de una bola de nieve premium.
 
-La parte técnica acompaña esa intención: render 3D en tiempo real, materiales y entorno procedurales, postprocesado suave, interacción física simulada, música sintetizada y microinteracciones de interfaz. El resultado busca equilibrio entre ingeniería web y emoción: una felicitación que no solo se ve, sino que se toca, se escucha y se siente.
+La parte tÃ©cnica acompaÃ±a esa intenciÃ³n: render 3D en tiempo real, materiales y entorno procedurales, postprocesado suave, interacciÃ³n fÃ­sica simulada, mÃºsica sintetizada y microinteracciones de interfaz. El resultado busca equilibrio entre ingenierÃ­a web y emociÃ³n: una felicitaciÃ³n que no solo se ve, sino que se toca, se escucha y se siente.
 
 ---
 
-## 🙌 Créditos y agradecimientos
+## ðŸ™Œ CrÃ©ditos y agradecimientos
 
 - [React](https://react.dev/)
 - [Vite](https://vite.dev/)
@@ -271,7 +271,7 @@ La parte técnica acompaña esa intención: render 3D en tiempo real, materiales
 - [React Three Postprocessing](https://github.com/pmndrs/react-postprocessing)
 - [Google Gemini / Google GenAI](https://ai.google.dev/)
 
-Creado con cariño por **Patricia Aparicio**.
+Creado con cariÃ±o por **Patricia Aparicio**.
 
 ---
 
@@ -281,6 +281,6 @@ Creado con cariño por **Patricia Aparicio**.
 
 <br />
 
-**Christmas Magic** · una pequeña escena para recordar que siempre hay luz.
+**Christmas Magic** Â· una pequeÃ±a escena para recordar que siempre hay luz.
 
 </div>
